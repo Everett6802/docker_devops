@@ -1,0 +1,16 @@
+FROM everett6802/python:1.4
+
+USER root
+COPY sdk/ /tmp/sdk/
+
+RUN python -m pip install --no-cache-dir \
+# Taishin Nova SDK dependency
+        fugle-marketdata==2.7.0 \  
+        /tmp/sdk/taishin/taishin_sdk-1.0.2-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl \
+    && python -m pip check \
+    && rm -rf /tmp/sdk
+
+USER super
+
+WORKDIR /app
+CMD ["python"]
